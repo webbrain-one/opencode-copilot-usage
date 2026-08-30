@@ -1,3 +1,5 @@
+
+
 # opencode-copilot-usage-toast
 
 A plugin for [OpenCode](https://opencode.ai) that displays your GitHub Copilot premium requests quota after each conversation.
@@ -22,7 +24,7 @@ That's it. The plugin reads your Copilot authentication from OpenCode automatica
 
 ## How it works
 
-1. Listens for the `session.idle` event (when a conversation ends)
+1. Listens for the `message.updated` and `session.idle` events (to track the last assistant provider and when a conversation ends)
 2. Checks if the last message came from `github-copilot`
 3. Reads your auth token from `~/.local/share/opencode/auth.json`
 4. Fetches quota from GitHub's internal Copilot API
